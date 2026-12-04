@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1030 270" role="img" aria-label="GymTilt">
+  <g transform="translate(8 8) scale(.64)">
+    <path fill="#fff" d="M332 92C292 72 246 68 208 81 95 109 56 184 55 242 52 310 108 348 203 348H249L270 254H197L186 287H148C105 287 98 265 112 228 135 170 207 135 274 128Z"/>
+    <path fill="#fff" d="M128 191C173 127 249 91 365 48L454 18 431 68 291 123C228 147 178 170 128 191Z"/>
+    <path fill="#00b8a5" d="M220 164H405L378 213H319L260 374H190L249 213H197Z"/>
+  </g>
+  <text x="306" y="192" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="154" font-weight="800" font-style="italic" letter-spacing="-7">Gym<tspan fill="#00b8a5">Tilt</tspan></text>
+</svg>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self'; font-src https://fonts.gstatic.com">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SITUVE — Clément Welsch</title>
+  <meta name="description" content="A document recognition and data extraction tool developed at SITUVE.">
+  <link rel="stylesheet" href="style.css?v=be0ec59bb07e73b7">
+  <script src="app.js?v=be0ec59bb07e73b7" defer></script>
+  <script src="situve-demo.js?v=be0ec59bb07e73b7" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Skip to content</a>
+  <header>
+    <a class="brand" href="en.html?lang=en">Clément Welsch<span>.</span></a>
+    <nav aria-label="Project navigation">
+      <a href="en.html?lang=en#situve" data-keep-filter>Back to work</a>
+      <a class="language" href="situve.html" data-keep-filter data-demo-language lang="fr" aria-label="Voir ce projet en français">FR</a>
+    </nav>
+  </header>
+  <main id="contenu" class="project-detail">
+    <article>
+      <div class="detail-hero">
+        <div>
+          <p class="eyebrow">SITUVE · Computer vision development</p>
+          <h1>SITUVE<span>.</span></h1>
+          <p class="detail-lead">OCR and document processing</p>
+          <p class="detail-intro">A document recognition and data extraction tool developed at SITUVE.</p>
+          <div class="actions"><a class="button" href="#demo">Try the demo</a></div>
+        </div>
+        <figure class="detail-cover"><img src="assets/situve.png" alt=""></figure>
+      </div>
+      <section id="demo" class="ocr-demo" aria-labelledby="ocr-title" data-situve-demo
+        data-loading="Loading the sample…" data-detected="Four corners detected. You can adjust the crop."
+        data-masked="The covered corner skews the detection. Move handle 2 to where you think the corner should be." data-manual="The outline is uncertain. Place the four corners manually."
+        data-corrected="Crop adjusted. The result has been recalculated." data-error="This sample could not be loaded. Try another document.">
+        <div class="ocr-heading">
+          <h2 id="ocr-title">Straighten a document</h2>
+          <p>Compare the photo with the straightened result. Corners are detected from the pixels of each sample image, directly in your browser.</p>
+        </div>
+        <div class="ocr-toolbar">
+          <div class="ocr-sample">
+            <label for="ocr-sample">Sample</label>
+            <select id="ocr-sample" disabled>
+              <option value="angle">Slightly tilted photo</option>
+              <option value="perspective">Strong perspective</option>
+              <option value="occluded">Partially covered corner</option>
+            </select>
+          </div>
+          <button class="button ocr-detect" type="button" data-detect disabled>Detect corners again</button>
+        </div>
+        <p id="ocr-help" class="ocr-help">Drag a corner, or select it and then click or tap its new position. On the keyboard, use the arrow keys to adjust it and hold Shift for larger steps.</p>
+        <p class="ocr-status" role="status"></p>
+        <div class="ocr-comparison">
+          <figure>
+            <figcaption>Before · Source photo</figcaption>
+            <div class="ocr-source" data-source-stage>
+              <img src="assets/situve-sample-angle.webp" width="640" height="420" alt="Photo of a fictitious document" draggable="false">
+              <svg viewBox="0 0 640 420" aria-hidden="true" focusable="false"><polygon></polygon></svg>
+                <button class="ocr-corner" type="button" aria-label="1 · Top-left corner" aria-describedby="ocr-help" aria-pressed="false" hidden>1</button>
+                <button class="ocr-corner" type="button" aria-label="2 · Top-right corner" aria-describedby="ocr-help" aria-pressed="false" hidden>2</button>
+                <button class="ocr-corner" type="button" aria-label="3 · Bottom-right corner" aria-describedby="ocr-help" aria-pressed="false" hidden>3</button>
+                <button class="ocr-corner" type="button" aria-label="4 · Bottom-left corner" aria-describedby="ocr-help" aria-pressed="false" hidden>4</button>
+            </div>
+          </figure>
+          <figure>
+            <figcaption>After · Straightened document</figcaption>
+            <div class="ocr-output">
+              <canvas width="234" height="320" aria-label="Document rectified from the four selected corners" role="img"></canvas>
+            </div>
+          </figure>
+        </div>
+        <p data-demo-fallback hidden>The interactive demo requires JavaScript and a browser with Canvas support.</p>
+        <noscript><p>The interactive demo requires JavaScript and a browser with Canvas support.</p></noscript>
+        <details class="ocr-method">
+          <summary>How the detection works</summary>
+          <p>The demo isolates the largest bright region, reduces its outline to four vertices and applies a perspective transform. A covered corner can skew the estimate. Rectification remaps visible pixels and cannot recover hidden text.</p>
+        </details>
+      </section>
+      <div class="detail-body">
+        <section>
+          <h2>The project</h2>
+          <p>SITUVE develops OCRmobile, a tool for optical character recognition and automated document reading. The application processed receipts, invoices, identity cards, passports and vehicle registration documents.</p>
+        </section>
+        <section>
+          <h2>My contribution</h2>
+          <p>I used C++ and OpenCV to recognise documents and extract and process their data. I was also responsible for builds, deployment and unit tests.</p>
+        </section>
+        <p class="actions"><a class="secondary" href="https://www.situve.com/">SITUVE website <span aria-hidden="true">↗</span></a></p>
+        <p class="tech">C++ · OpenCV · CMake · Git · Jenkins</p>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <span>© Clément Welsch · Portfolio</span>
+    <a href="en.html?lang=en">Back to portfolio <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

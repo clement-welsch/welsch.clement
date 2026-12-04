@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self'; font-src https://fonts.gstatic.com">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SITUVE — Clément Welsch</title>
+  <meta name="description" content="Un outil de reconnaissance de documents et d’extraction de données, développé chez SITUVE.">
+  <link rel="stylesheet" href="style.css?v=be0ec59bb07e73b7">
+  <script src="app.js?v=be0ec59bb07e73b7" defer></script>
+  <script src="situve-demo.js?v=be0ec59bb07e73b7" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header>
+    <a class="brand" href="index.html?lang=fr">Clément Welsch<span>.</span></a>
+    <nav aria-label="Navigation du projet">
+      <a href="index.html?lang=fr#situve" data-keep-filter>Retour aux réalisations</a>
+      <a class="language" href="situve-en.html" data-keep-filter data-demo-language lang="en" aria-label="View this project in English">EN</a>
+    </nav>
+  </header>
+  <main id="contenu" class="project-detail">
+    <article>
+      <div class="detail-hero">
+        <div>
+          <p class="eyebrow">SITUVE · Développement en vision par ordinateur</p>
+          <h1>SITUVE<span>.</span></h1>
+          <p class="detail-lead">OCR et lecture de documents</p>
+          <p class="detail-intro">Un outil de reconnaissance de documents et d’extraction de données, développé chez SITUVE.</p>
+          <div class="actions"><a class="button" href="#demo">Essayer la démo</a></div>
+        </div>
+        <figure class="detail-cover"><img src="assets/situve.png" alt=""></figure>
+      </div>
+      <section id="demo" class="ocr-demo" aria-labelledby="ocr-title" data-situve-demo
+        data-loading="Chargement de l’exemple…" data-detected="Quatre coins détectés. Tu peux ajuster le cadrage."
+        data-masked="Le coin masqué dévie la détection. Déplace la poignée 2 vers le coin que tu estimes." data-manual="Le contour est incertain. Place les quatre coins manuellement."
+        data-corrected="Cadrage ajusté. Le résultat a été recalculé." data-error="Impossible de charger cet exemple. Essaie un autre document.">
+        <div class="ocr-heading">
+          <h2 id="ocr-title">Redresser un document</h2>
+          <p>Compare la photo au résultat redressé. Les coins sont détectés sur les pixels de chaque image fictive, directement dans ton navigateur.</p>
+        </div>
+        <div class="ocr-toolbar">
+          <div class="ocr-sample">
+            <label for="ocr-sample">Exemple</label>
+            <select id="ocr-sample" disabled>
+              <option value="angle">Photo légèrement inclinée</option>
+              <option value="perspective">Perspective prononcée</option>
+              <option value="occluded">Coin en partie masqué</option>
+            </select>
+          </div>
+          <button class="button ocr-detect" type="button" data-detect disabled>Redétecter les coins</button>
+        </div>
+        <p id="ocr-help" class="ocr-help">Glisse un coin ou sélectionne-le puis clique ou touche sa nouvelle position. Au clavier, utilise les flèches pour l’ajuster, avec Maj pour un déplacement plus grand.</p>
+        <p class="ocr-status" role="status"></p>
+        <div class="ocr-comparison">
+          <figure>
+            <figcaption>Avant · Photo source</figcaption>
+            <div class="ocr-source" data-source-stage>
+              <img src="assets/situve-sample-angle.webp" width="640" height="420" alt="Photo d’un document fictif" draggable="false">
+              <svg viewBox="0 0 640 420" aria-hidden="true" focusable="false"><polygon></polygon></svg>
+                <button class="ocr-corner" type="button" aria-label="1 · Coin supérieur gauche" aria-describedby="ocr-help" aria-pressed="false" hidden>1</button>
+                <button class="ocr-corner" type="button" aria-label="2 · Coin supérieur droit" aria-describedby="ocr-help" aria-pressed="false" hidden>2</button>
+                <button class="ocr-corner" type="button" aria-label="3 · Coin inférieur droit" aria-describedby="ocr-help" aria-pressed="false" hidden>3</button>
+                <button class="ocr-corner" type="button" aria-label="4 · Coin inférieur gauche" aria-describedby="ocr-help" aria-pressed="false" hidden>4</button>
+            </div>
+          </figure>
+          <figure>
+            <figcaption>Après · Document redressé</figcaption>
+            <div class="ocr-output">
+              <canvas width="234" height="320" aria-label="Document rectifié à partir des quatre coins sélectionnés" role="img"></canvas>
+            </div>
+          </figure>
+        </div>
+        <p data-demo-fallback hidden>La démo interactive nécessite JavaScript et un navigateur compatible avec Canvas.</p>
+        <noscript><p>La démo interactive nécessite JavaScript et un navigateur compatible avec Canvas.</p></noscript>
+        <details class="ocr-method">
+          <summary>Comment la détection fonctionne</summary>
+          <p>La démo isole la plus grande zone claire, ramène son contour à quatre sommets, puis applique une transformation de perspective. Un coin masqué peut fausser l’estimation. Le redressement remappe les pixels visibles et ne reconstitue pas le texte caché.</p>
+        </details>
+      </section>
+      <div class="detail-body">
+        <section>
+          <h2>Le projet</h2>
+          <p>SITUVE développe OCRmobile, un outil de reconnaissance optique de caractères et de lecture automatique de documents. Le traitement couvrait notamment les reçus, les factures, les cartes d’identité, les passeports et les cartes grises.</p>
+        </section>
+        <section>
+          <h2>Ma contribution</h2>
+          <p>J’ai développé en C++ avec OpenCV la reconnaissance des documents, l’extraction des données et leur traitement. J’étais aussi responsable de la compilation, du déploiement et des tests unitaires.</p>
+        </section>
+        <p class="actions"><a class="secondary" href="https://www.situve.com/">Site de SITUVE <span aria-hidden="true">↗</span></a></p>
+        <p class="tech">C++ · OpenCV · CMake · Git · Jenkins</p>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <span>© Clément Welsch · Portfolio</span>
+    <a href="index.html?lang=fr">Retour au portfolio <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

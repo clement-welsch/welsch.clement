@@ -1,0 +1,22 @@
+# Fichiers locaux qui peuvent contenir des identifiants
+.env
+.env.*
+.netrc
+.npmrc
+.htpasswd
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Sauvegardes et fichiers générés localement
+/backups/
+/sauvegardes/
+*.bak
+*.sql
+*.log
+/portfolio-free.zip
+.DS_Store
+Thumbs.db

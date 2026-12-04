@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self'; font-src https://fonts.gstatic.com">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Screen Space Ambient Occlusion — Clément Welsch</title>
+  <meta name="description" content="Combining real-time lighting techniques to shade a 3D scene.">
+  <link rel="stylesheet" href="../style.css?v=be0ec59bb07e73b7">
+  <script src="../app.js?v=be0ec59bb07e73b7" defer></script>
+  <script src="../ssao-demo.js?v=be0ec59bb07e73b7" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Skip to content</a>
+  <header>
+    <a class="brand" href="../index.html" data-project-home>Clément Welsch<span>.</span></a>
+    <nav class="project-nav" aria-label="Project navigation">
+      <a href="../index.html?lang=fr#ssao" lang="fr" data-project-return="fr">Retour aux projets personnels</a>
+      <a href="../en.html?lang=en#ssao" lang="en" data-project-return="en">Back to personal projects</a>
+      <a class="language" href="?lang=fr#demo" lang="fr" aria-label="Voir la démo en français" data-ssao-language>FR</a>
+    </nav>
+  </header>
+  <main id="contenu" class="project-detail historical-project">
+    <article>
+      <div class="detail-hero">
+        <div>
+          <p class="eyebrow">Personal project · Real-time rendering</p>
+          <h1>Screen Space Ambient Occlusion<span>.</span></h1>
+          <p class="detail-lead">Combining real-time lighting techniques to shade a 3D scene.</p>
+          <div class="actions"><a class="button" href="#demo" data-ssao-text="launch">Compare the rendering</a></div>
+        </div>
+        <figure class="detail-cover"><img src="../assets/ssao.png" alt="" width="480" height="263"></figure>
+      </div>
+      <section id="demo" class="ssao-demo" aria-labelledby="ssao-title" lang="en">
+        <h2 id="ssao-title" data-ssao-text="title">Compare the scene with and without SSAO</h2>
+        <p class="ssao-intro" data-ssao-text="intro">The geometry, camera and direct lighting are identical. Look at where the objects meet the ground and where the gaps narrow.</p>
+        <figure class="ssao-figure">
+          <div class="ssao-labels">
+            <span data-ssao-text="without">Without SSAO</span>
+            <span data-ssao-text="with">With SSAO</span>
+          </div>
+          <div class="ssao-stage" data-ssao-stage>
+            <img class="ssao-scene" src="../assets/ssao-scene-with.webp" alt="A sphere and four blocks on a floor. With SSAO, the areas near contacts and between the blocks are darker." width="896" height="504" draggable="false" data-ssao-image>
+            <img class="ssao-scene ssao-without" src="../assets/ssao-scene-without.webp" alt="" width="896" height="504" draggable="false">
+            <span class="ssao-divider" aria-hidden="true"><span>↔</span></span>
+          </div>
+          <figcaption class="ssao-controls" data-ssao-controls hidden>
+            <div class="ssao-control-label">
+              <label for="ssao-split" data-ssao-text="label">Comparison divider</label>
+              <span class="ssao-position" data-ssao-position aria-hidden="true"></span>
+            </div>
+            <input id="ssao-split" type="range" min="0" max="100" value="50" step="1" aria-describedby="ssao-help">
+            <p id="ssao-help" data-ssao-text="help">Drag the divider on the image or use the slider. Home shows only the render with SSAO. End shows only the render without SSAO.</p>
+          </figcaption>
+        </figure>
+        <noscript><p>The fixed comparison shows both renders side by side. JavaScript enables the slider.</p></noscript>
+        <details class="ssao-method">
+          <summary data-ssao-text="method">How the effect is produced</summary>
+          <p data-ssao-text="explanation">For this demonstration, the two renders are generated in advance. The SSAO pass uses depth and surface normals from nearby pixels to estimate how much ambient light is blocked. The slider reveals two versions of the same view.</p>
+        </details>
+      </section>
+      <div class="detail-body">
+        <section class="project-notes">
+          <h2>The project</h2>
+          <p>This project combine numerous techniques : Cube Map, Skybox, Shadow Map, Tesselation and Screen Space Ambient Occulsion.
+            The Ambient Occlusion is visible especially inside the eyes of the skull, with a smooth shadow.
+            With a normal lighting only the direct lighting is computed.
+            With the SSAO we are pre-rendering the scene to define a better illumination of each pixel.</p>
+        </section>
+      </div>
+      <section class="project-media">
+        <h2>Images</h2>
+        <ul class="project-media-grid">
+          <li><a href="images/Other/EX_SSAO.png" aria-label="Ambient occlusion demo — full size"><img src="images/Other/EX_SSAO_SMALL.png" alt="Ambient occlusion demo" width="480" height="263" loading="lazy"></a></li>
+        </ul>
+        <p>Click on the Picture to see the full size!</p>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <span>© Clément Welsch · Portfolio</span>
+    <a href="https://html5up.net/prologue">Original layout: HTML5 UP</a>
+  </footer>
+</body>
+</html>

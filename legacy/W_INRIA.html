@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self'; font-src https://fonts.gstatic.com; frame-src https://www.youtube.com/embed/">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BuildingSmart — Clément Welsch</title>
+  <meta name="description" content="Visualising thermal simulations in 3D and virtual reality.">
+  <link rel="stylesheet" href="../style.css?v=be0ec59bb07e73b7">
+  <script src="../app.js?v=be0ec59bb07e73b7" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Skip to content</a>
+  <header>
+    <a class="brand" href="../index.html" data-project-home>Clément Welsch<span>.</span></a>
+    <nav class="project-nav" aria-label="Project navigation">
+      <a href="../index.html?lang=fr#building-smart" lang="fr" data-project-return="fr" data-keep-filter>Retour aux réalisations</a>
+      <a href="../en.html?lang=en#building-smart" lang="en" data-project-return="en" data-keep-filter>Back to work</a>
+    </nav>
+  </header>
+  <main id="contenu" class="project-detail historical-project">
+    <article>
+      <div class="detail-hero">
+        <div>
+          <p class="eyebrow">INRIA · ACUMES · 3D Development</p>
+          <h1>BuildingSmart<span>.</span></h1>
+          <p class="detail-lead">Visualising thermal simulations in 3D and virtual reality.</p>
+        </div>
+        <figure class="detail-cover"><img src="../assets/inria.png" alt="" width="960" height="514"></figure>
+      </div>
+      <div class="detail-body">
+        <section class="project-notes">
+          <h2>The project</h2>
+          <p>BuildingSmart is a project created by the team ACUMES in the laboratory <a href="https://www.inria.fr/">INRIA</a> Sophia-Antipolis.<br />
+            The main goal, it is to compute the heat equation depending on the materials used to build the building.<br />
+            Wood, Concrete, iron... they all have a very specific reaction to the heat.<br />
+            If we put the radiator ON at 8am, at which time the all room will be at 25 degree?<br />
+            It is that kind of questions that ACUMES is trying to acheive to answer.<br />
+            The solver is programmed by the expert of the scientist team.<br />
+            I have mainly work on the 3D visualization, the GUI and the wrapping of the solver.</p>
+          <p>The solver computes the heat equation on a VTK structured grid in C++.<br />
+            Unity 3D is a really powerfull videogame API in C# that we are using to have a realistic visualization.<br />
+            It is necessary for the team to be independent from Unity 3D which manages the 3D.<br />
+            That is why I am using SWIG to make automatic wrapper between C++ and C#.<br />
+            The scientists are working mainly on Linux but it is necessary that BuildingSmart could work on multi-platform (Windows, Linux, Mac).</p>
+          <p>To render the Heat cloud, I am using the Volume Rendering shader technique. It is a optimization of the Raymarching technique.<br />
+            I am computing if the raycast "which start from a pixel of the screen" is colliding the VTK grid. If it is positive, I am computing the accumulation of colors inside the box.</p>
+          <p>To immerge the player inside of the building and to be closer to the heat cloud, I am using the Oculus Rift a Virtual Reality.<br />
+            It provides the sensation to brake the fence that the screen is creating.<br /></p>
+        </section>
+      </div>
+      <section class="project-media">
+        <h2>Images</h2>
+        <ul class="project-media-grid">
+          <li><a href="images/INRIA/W_I_O12.png" aria-label="Visualisation screenshot 1 — full size"><img src="images/INRIA/W_I_O12_SMALL.png" alt="Visualisation screenshot 1" width="960" height="458" loading="lazy"></a></li>
+          <li><a href="images/INRIA/W_I_O25.png" aria-label="Visualisation screenshot 2 — full size"><img src="images/INRIA/W_I_O25_SMALL.png" alt="Visualisation screenshot 2" width="955" height="460" loading="lazy"></a></li>
+          <li><a href="images/INRIA/W_I_O27.png" aria-label="Visualisation screenshot 3 — full size"><img src="images/INRIA/W_I_O27_SMALL.png" alt="Visualisation screenshot 3" width="613" height="519" loading="lazy"></a></li>
+          <li><a href="images/INRIA/W_I_O29.png" aria-label="Visualisation screenshot 4 — full size"><img src="images/INRIA/W_I_O29_SMALL.png" alt="Visualisation screenshot 4" width="960" height="507" loading="lazy"></a></li>
+          <li><a href="images/INRIA/W_I_O31.png" aria-label="Visualisation screenshot 5 — full size"><img src="images/INRIA/W_I_O31_SMALL.png" alt="Visualisation screenshot 5" width="640" height="400" loading="lazy"></a></li>
+        </ul>
+        <p>Click on the Picture to see the full size!</p>
+      </section>
+      <section class="project-media">
+        <h2>Videos</h2>
+        <div class="project-media-grid">
+          <figure>
+            <iframe src="https://www.youtube.com/embed/g2UJv5G4gko" title="BuildingSmart — video 1" width="560" height="315" loading="lazy" allowfullscreen></iframe>
+            <figcaption><a href="https://www.youtube.com/watch?v=g2UJv5G4gko">Watch BuildingSmart — video 1 on YouTube</a></figcaption>
+          </figure>
+          <figure>
+            <iframe src="https://www.youtube.com/embed/MW_gIF8hUdk" title="BuildingSmart — video 2" width="560" height="315" loading="lazy" allowfullscreen></iframe>
+            <figcaption><a href="https://www.youtube.com/watch?v=MW_gIF8hUdk">Watch BuildingSmart — video 2 on YouTube</a></figcaption>
+          </figure>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <span>© Clément Welsch · Portfolio</span>
+    <a href="https://html5up.net/prologue">Original layout: HTML5 UP</a>
+  </footer>
+</body>
+</html>
